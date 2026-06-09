@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interview Prep — Tobi Connor-Trabilsie</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #1F3864;
+    --mid-blue:   #2E5FA3;
+    --light-blue: #E8EFF8;
+    --teal:       #1A7A6E;
+    --teal-light: #E6F4F2;
+    --amber:      #C47B1A;
+    --amber-light:#FDF3E3;
+    --red:        #B33B3B;
+    --red-light:  #FCEAEA;
+    --green:      #1E7A45;
+    --green-light:#E8F5EE;
+    --grey-100:   #F5F7FA;
+    --grey-200:   #E8ECF2;
+    --grey-400:   #94A0B8;
+    --grey-700:   #3D4A5C;
+    --white:      #FFFFFF;
+    --text:       #1A2332;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--grey-100);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  .header {
+    background: var(--navy);
+    padding: 32px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: var(--mid-blue);
+    border-radius: 50%;
+    opacity: 0.18;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 140px; height: 140px;
+    background: var(--teal);
+    border-radius: 50%;
+    opacity: 0.14;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey-400);
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 5vw, 38px);
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: #A8BBDA;
+    font-weight: 400;
+  }
+
+  /* ── PROGRESS BAR ───────────────────────── */
+  .progress-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--grey-200);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(31,56,100,0.06);
+  }
+  .progress-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--grey-700);
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--grey-200);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--mid-blue), var(--teal));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .progress-score {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mid-blue);
+    white-space: nowrap;
+    min-width: 60px;
+    text-align: right;
+  }
+
+  /* ── MAIN LAYOUT ────────────────────────── */
+  .main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ── SCREEN CARDS ───────────────────────── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── START SCREEN ───────────────────────── */
+  .start-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px 36px;
+    box-shadow: 0 2px 16px rgba(31,56,100,0.08);
+    text-align: center;
+  }
+  .start-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .start-card p {
+    color: var(--grey-700);
+    font-size: 15px;
+    margin-bottom: 28px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .tag-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+  .tag {
+    background: var(--light-blue);
+    color: var(--mid-blue);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+  .tag.teal { background: var(--teal-light); color: var(--teal); }
+  .tag.amber { background: var(--amber-light); color: var(--amber); }
+
+  /* ── BUTTONS ────────────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.18s ease;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+  }
+  .btn-primary:hover { background: var(--mid-blue); transform: translateY(-1px); }
+  .btn-secondary {
+    background: var(--grey-100);
+    color: var(--navy);
+    border: 1.5px solid var(--grey-200);
+  }
+  .btn-secondary:hover { background: var(--light-blue); }
+  .btn-teal { background: var(--teal); color: var(--white); }
+  .btn-teal:hover { background: #155f56; transform: translateY(-1px); }
+  .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 8px; }
+
+  /* ── QUESTION CARD ──────────────────────── */
+  .q-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(31,56,100,0.08);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .q-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--mid-blue) 100%);
+    padding: 20px 24px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .q-number {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-category {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.5;
+  }
+  .q-body { padding: 24px; }
+
+  /* ── VOICE INPUT ────────────────────────── */
+  .voice-section { margin-bottom: 20px; }
+  .voice-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--grey-700);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .voice-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mic-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.18s;
+  }
+  .mic-btn.idle { background: var(--light-blue); color: var(--mid-blue); }
+  .mic-btn.idle:hover { background: #d0e0f5; }
+  .mic-btn.recording {
+    background: var(--red);
+    color: var(--white);
+    animation: pulse-red 1.2s ease-in-out infinite;
+  }
+  @keyframes pulse-red {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(179,59,59,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(179,59,59,0); }
+  }
+  .mic-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    display: inline-block;
+  }
+  .mic-dot.recording { animation: blink 0.7s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .answer-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px;
+    border: 1.5px solid var(--grey-200);
+    border-radius: 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.15s;
+    background: var(--grey-100);
+  }
+  .answer-textarea:focus {
+    outline: none;
+    border-color: var(--mid-blue);
+    background: var(--white);
+  }
+  .answer-textarea::placeholder { color: var(--grey-400); }
+
+  .char-count {
+    font-size: 11px;
+    color: var(--grey-400);
+    text-align: right;
+    margin-top: 4px;
+  }
+
+  /* ── RATING ─────────────────────────────── */
+  .rating-section {
+    background: var(--grey-100);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .rating-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--grey-700);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .stars {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .star-btn {
+    font-size: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 2px;
+    transition: transform 0.1s;
+    line-height: 1;
+  }
+  .star-btn:hover { transform: scale(1.2); }
+  .star-btn.lit { color: #F5A623; }
+  .star-btn.dim { color: var(--grey-200); }
+  .rating-hint {
+    font-size: 12px;
+    color: var(--grey-400);
+    font-style: italic;
+  }
+
+  /* ── MODEL ANSWER ───────────────────────── */
+  .model-answer {
+    display: none;
+    background: var(--teal-light);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+  .model-answer.visible { display: block; }
+  .model-answer-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .model-answer p {
+    font-size: 14px;
+    color: var(--grey-700);
+    line-height: 1.65;
+  }
+  .key-points {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(26,122,110,0.2);
+  }
+  .key-points-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+  .key-points ul {
+    padding-left: 18px;
+    margin: 0;
+  }
+  .key-points li {
+    font-size: 13px;
+    color: var(--grey-700);
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+
+  /* ── FEEDBACK BADGE ─────────────────────── */
+  .feedback-badge {
+    display: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    align-items: center;
+    gap: 8px;
+  }
+  .feedback-badge.visible { display: flex; }
+  .feedback-badge.score-5 { background: var(--green-light); color: var(--green); }
+  .feedback-badge.score-4 { background: var(--green-light); color: var(--green); }
+  .feedback-badge.score-3 { background: var(--amber-light); color: var(--amber); }
+  .feedback-badge.score-2 { background: var(--red-light); color: var(--red); }
+  .feedback-badge.score-1 { background: var(--red-light); color: var(--red); }
+
+  /* ── Q FOOTER ───────────────────────────── */
+  .q-footer {
+    padding: 0 24px 24px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .q-footer-left { display: flex; gap: 10px; flex-wrap: wrap; }
+  .q-footer-right { display: flex; gap: 10px; }
+
+  /* ── ROUND SUMMARY ──────────────────────── */
+  .summary-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px;
+    box-shadow: 0 2px 16px rgba(31,56,100,0.08);
+    text-align: center;
+  }
+  .summary-card h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .score-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--mid-blue));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto 24px;
+    box-shadow: 0 4px 16px rgba(46,95,163,0.3);
+  }
+  .score-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .score-denom { font-size: 12px; color: rgba(255,255,255,0.7); }
+  .summary-msg {
+    font-size: 16px;
+    color: var(--grey-700);
+    margin-bottom: 28px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .summary-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── ROUND INDICATOR ────────────────────── */
+  .round-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 28px;
+  }
+  .round-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--grey-200);
+    transition: background 0.3s;
+  }
+  .round-dot.done { background: var(--teal); }
+  .round-dot.active { background: var(--mid-blue); }
+
+  /* ── RESPONSIVE ─────────────────────────── */
+  @media (max-width: 520px) {
+    .q-header { flex-direction: column; gap: 8px; }
+    .q-text { font-size: 15px; }
+    .start-card { padding: 28px 20px; }
+    .summary-card { padding: 28px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">SWSLHD Planning Unit · REQ662540</div>
+  <h1>Interview Preparation</h1>
+  <div class="header-sub">Tobi Connor-Trabilsie &nbsp;·&nbsp; Senior Planner (Health Manager Level 3)</div>
+</div>
+
+<div class="progress-wrap">
+  <span class="progress-label" id="progressLabel">Ready</span>
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+  <span class="progress-score" id="progressScore"></span>
+</div>
+
+<div class="main">
+
+  <!-- START SCREEN -->
+  <div class="screen active" id="screenStart">
+    <div class="start-card">
+      <h2>Ready to practise, Tobi?</h2>
+      <p>50 questions drawn from the job description and selection criteria. You'll get 10 at a time in a random order. Answer by speaking or typing, rate yourself, then compare to the suggested answer.</p>
+      <div class="tag-grid">
+        <span class="tag">SC1 · Qualifications</span>
+        <span class="tag">SC2 · Service Planning</span>
+        <span class="tag teal">SC3 · Analytical Skills</span>
+        <span class="tag teal">SC4 · IT Systems</span>
+        <span class="tag amber">Motivation &amp; Values</span>
+        <span class="tag amber">Stakeholder Engagement</span>
+      </div>
+      <button class="btn btn-primary" onclick="startQuiz()">&#9654;&nbsp; Start Round 1</button>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div class="screen" id="screenQuiz">
+    <div class="round-indicator" id="roundDots"></div>
+    <div id="questionContainer"></div>
+  </div>
+
+  <!-- ROUND SUMMARY SCREEN -->
+  <div class="screen" id="screenSummary">
+    <div class="summary-card">
+      <h2 id="summaryTitle">Round Complete</h2>
+      <div class="score-circle">
+        <span class="score-num" id="summaryScore">0</span>
+        <span class="score-denom" id="summaryDenom">/ 50</span>
+      </div>
+      <p class="summary-msg" id="summaryMsg"></p>
+      <div class="summary-actions">
+        <button class="btn btn-secondary" onclick="reviewRound()">&#128196;&nbsp; Review This Round</button>
+        <button class="btn btn-primary" id="nextRoundBtn" onclick="nextRound()">Next Round &nbsp;&#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div class="screen" id="screenFinal">
+    <div class="summary-card">
+      <h2>All 50 Questions Done!</h2>
+      <div class="score-circle">
+        <span class="score-num" id="finalScore">0</span>
+        <span class="score-denom">/ 250</span>
+      </div>
+      <p class="summary-msg" id="finalMsg"></p>
+      <div class="summary-actions">
+        <button class="btn btn-primary" onclick="restartAll()">&#8635;&nbsp; Start Again (New Order)</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const ALL_QUESTIONS = [
+  // ── SC1: QUALIFICATIONS & BACKGROUND ──────────────────────────
+  {
+    cat: "SC1 · Qualifications",
+    q: "Walk me through your academic background and how it qualifies you for this planning role.",
+    model: "I hold a Bachelor of Physiotherapy from the University of South Australia, completed in 2015 with a GPA of 6.2. I was awarded Merit Awards across all four years and was invited into the Golden Key International Honour Society. Since graduating I have built over ten years of tertiary hospital experience across Australia and the UK. Alongside that clinical foundation I hold formal training directly relevant to planning: Healthcare Redesign through the University of Tasmania, the NSW Health Applied Quality and Safety Program, HETI Project Ready, and the CATCH Coaching Program.",
+    points: ["GPA 6.2, merit awards, Golden Key", "10+ years post-graduate clinical experience", "Healthcare Redesign, AQS, HETI Project Ready", "Formal methodology base for planning work"]
+  },
+  {
+    cat: "SC1 · Qualifications",
+    q: "You're a physiotherapist applying for a planning role. Why should we see your clinical background as an asset rather than a mismatch?",
+    model: "Because I have been doing the work of a planner from inside the clinical system. I understand patient flow, service interdependencies, and what a protocol change costs in real terms, which gives planning decisions a ground truth that purely administrative planners often don't have. My clinical training also gave me the evidence appraisal skills, the data literacy, and the comfort with complexity that planning requires. The question isn't whether I can plan, I've been doing it. The question is whether I can do it at a system level, and this role is how I get there.",
+    points: ["Clinical insight = ground truth for planning", "Evidence appraisal from clinical training", "Already doing planning work at service level", "Deliberate strategic career move"]
+  },
+  {
+    cat: "SC1 · Qualifications",
+    q: "What formal project management or planning training have you completed, and how have you applied it?",
+    model: "I completed HETI Project Ready in 2025, the Applied Quality and Safety Program through NSW Health across 2025 and 2026, and Healthcare Redesign through the University of Tasmania in 2023. I applied Healthcare Redesign methodology directly to the cardiothoracic care pathway redesign project at Liverpool, using driver diagrams, process mapping, and PDSA cycles to structure a self-initiated improvement project. The AQS program gave me a formal framework for evaluation and governance that I applied to the IMT feasibility study and annual service evaluation.",
+    points: ["HETI Project Ready 2025", "Applied Quality and Safety Program 2025-26", "Healthcare Redesign UTas 2023", "Applied directly to real projects at Liverpool"]
+  },
+  {
+    cat: "SC1 · Qualifications",
+    q: "Describe your current role and how it has prepared you for working in a health service planning environment.",
+    model: "I am the Senior Cardiothoracic Physiotherapist at Liverpool Hospital, Level 4 acting Level 5. I lead the cardiothoracic service across the full continuum: pre-operative clinics, a 10-bed cardiothoracic ICU, inpatient wards, and outpatient cardiac rehabilitation. Beyond the clinical work I run the service evaluation, lead a pathway redesign QI project, conduct a formal feasibility study, chair the SWSLHD cardiothoracic physiotherapy district meetings, and have authored business cases approved at executive level. That combination of clinical depth, analytical output, and district-level engagement is the bridge between where I am now and what the Planning Unit does.",
+    points: ["Level 4 acting Level 5 at Liverpool Hospital", "Leads entire cardiothoracic continuum", "Multiple self-initiated planning projects", "District-level committee and engagement experience"]
+  },
+
+  // ── SC2: SERVICE PLANNING ──────────────────────────────────────
+  {
+    cat: "SC2 · Service Planning",
+    q: "Tell me about a service planning project you have led from beginning to end.",
+    model: "The cardiothoracic care pathway redesign is my strongest example. I identified the problem, that our PPC rates were higher than comparable services and our ERAS alignment was incomplete. I started with a structured literature review, mapped the full care pathway, and built a driver diagram to identify priority workstreams. I assembled a multidisciplinary QI team, set my own timelines, ran PDSA cycles across multiple workstreams simultaneously, and have been formally reporting progress to the QI department throughout. One completed workstream, eliminating routine femoral arterial sheath use, reduced time from surgery to first mobilisation from 28 to 24 hours. The project is still active and I am the project lead.",
+    points: ["Self-identified problem", "Literature review, pathway mapping, driver diagram", "Multidisciplinary QI team formed and led", "Measurable outcome: 28 to 24 hours mobilisation"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "Give me an example of a needs assessment you have conducted.",
+    model: "The most formal example is the workforce business case for an additional 0.5 FTE at Liverpool. I conducted a full needs assessment that included patient activity volumes and trend data, service impact mapping showing where ward coverage was being lost when physiotherapists were pulled off wards to staff clinics, staffing ratio benchmarking across all comparable NSW cardiothoracic services, and projected demand based on population growth in South Western Sydney. That assessment was the backbone of a business case approved at executive level within three to four weeks.",
+    points: ["Activity data and trend analysis", "Service impact mapping", "Cross-LHD benchmarking", "Population demand projections", "Approved at executive level"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "How have you coordinated a planning project across multiple stakeholders?",
+    model: "The IMT feasibility study required coordination across three different clinical leads. I needed endorsement from the Head of Cardiothoracic Surgery, the Head of ICU, and the Physiotherapy Department Lead before the project could proceed. That meant presenting the rationale separately to each stakeholder, addressing their specific clinical concerns, aligning the data collection methodology with what was clinically acceptable, and getting the project registered on the QI Dashboard. The tracheostomy protocol at Northern Beaches was another example, coordinating across ED physicians, ICU nurses, and allied health to design something every discipline would actually use.",
+    points: ["IMT study: three separate executive endorsements", "Tailored engagement with each stakeholder", "QI Dashboard registration", "Tracheostomy protocol: cross-disciplinary design"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "Describe a time you evaluated a service or program and what happened as a result.",
+    model: "The annual cardiothoracic service evaluation is the clearest example. It is a 45-minute structured presentation drawing on QIDS hospital data, surgical team datasets, IMS workplace data, activity spreadsheets, and staff and patient surveys. I present it to senior management and the department leadership team with documented recommendations. In practice those recommendations have driven real changes: updates to outcome measures, changes to data collection methodology, adjustments to referral proportions, and the launch of the PPC reduction project, which itself grew directly from the evaluation findings.",
+    points: ["Multi-source data: QIDS, IMS, surveys, activity data", "Formal 45-min presentation to senior management", "Documented recommendations", "Multiple service changes directly actioned"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "Tell me about a time you used data to make a planning argument.",
+    model: "The workforce business case is the best example. I didn't just ask for more staff. I pulled patient activity data to show volume trends, extracted staffing ratio data from comparable NSW cardiothoracic services to show we were under-resourced relative to benchmarks, mapped the specific days and services where ward coverage was compromised, built a cost-benefit analysis, and included population projections for South Western Sydney to show this wasn't a temporary problem. The result was executive approval within three to four weeks. Data-driven argument, fast outcome.",
+    points: ["Activity volume trends", "Cross-LHD benchmarking data", "Service impact mapping", "Cost-benefit analysis", "Population demand projections", "Executive approval in 3-4 weeks"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "Have you ever established a service from scratch? Walk me through how you did it.",
+    model: "At Northern Beaches Hospital I established a pre-operative physiotherapy service for cardiothoracic surgical patients that did not previously exist. I started by identifying the gap through patient outcome data, then mapped the referral pathway, designed the clinical assessment and documentation framework, developed patient education resources, established outcome measures, and coordinated with cardiothoracic surgery, anaesthetics, ICU nursing, and outpatient coordinators to make sure the service was integrated into the existing clinical workflow rather than sitting beside it. Everything was built from the ground up.",
+    points: ["Identified gap through data", "Referral pathway design", "Documentation and outcome framework developed", "Multi-disciplinary integration", "Everything built from scratch"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "Describe a situation where you identified a gap in a service and developed a solution.",
+    model: "The cardiac rehabilitation equity review is a good example. When I looked at our program attendance data I noticed that non-English speaking patients were significantly underrepresented compared to the demographic profile of our catchment area. That wasn't random, it was a signal. I analysed attendance by language, age, and gender and then conducted a root cause investigation that identified the absence of translated patient education materials as the primary barrier. We were essentially asking people to commit to a seven-week program with no translated information explaining what it was or why it mattered. I initiated a translation and cultural adaptation process that is currently being progressed.",
+    points: ["Demographic attendance data analysis", "Identified underrepresentation by language, age, gender", "Root cause investigation", "Identified specific actionable barrier", "Initiated translation and adaptation"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "How have you used benchmarking in your planning work?",
+    model: "I have used benchmarking across several projects. For the workforce business case I contacted physiotherapy leads at cardiothoracic services across all NSW LHDs directly, gathered staffing ratio data, and used that to show where Liverpool sat relative to comparable services. For the sternal precautions review I benchmarked our protocols against all NSW health districts that had already transitioned to modern ERAS-aligned precautions. For the IMT feasibility study I used QIDS data to compare our PPC rates against NSW state figures and comparable hospitals. Benchmarking is how I build a credible argument because it replaces opinion with evidence.",
+    points: ["Cross-LHD staffing benchmarking for FTE case", "Contacted leads directly across all NSW LHDs", "Sternal precautions: protocol benchmarking", "HACS and QIDS for PPC rate benchmarking vs NSW"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "The role involves working with the NSW Ministry of Health on planning priorities. What experience do you have working at that kind of system level?",
+    model: "I haven't yet worked directly with the Ministry of Health, and I want to be honest about that. What I have done is work at the district level through the SWSLHD cardiothoracic physiotherapy meetings, engage across all NSW LHDs for benchmarking, and produce planning documents and business cases that go to executive level within the district. I understand how the SWSLHD planning hierarchy sits in relation to the Ministry and I have working familiarity with SWSLHD population health and demand data. The Planning Unit is exactly where I build that Ministry-level engagement, and I am ready to do that.",
+    points: ["Honest acknowledgement of gap", "District-level work via SWSLHD meetings", "Cross-LHD engagement experience", "Familiar with SWSLHD population health data", "Clear about why this role closes the gap"]
+  },
+  {
+    cat: "SC2 · Service Planning",
+    q: "How have you managed the implementation phase of a project?",
+    model: "The ERAS pathway redesign is the most complex implementation I have managed. The project had multiple workstreams running simultaneously: the femoral sheath protocol, the IMT feasibility study, the sternal precautions review, and upstream referral timing work. I set individual timelines for each workstream, held QI team meetings every two to four weeks, tracked progress against milestones, and adapted timelines proactively when clinical demand increased, particularly over the winter period. The project is registered on the QI Dashboard which creates a formal governance structure for reporting.",
+    points: ["Multiple simultaneous workstreams", "Two to four weekly QI team meetings", "Milestone tracking and timeline management", "QI Dashboard governance structure", "Proactive timeline adaptation when needed"]
+  },
+
+  // ── SC3: ANALYTICAL & AUTONOMOUS ──────────────────────────────
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "Tell me about a time you had to analyse complex data and present your findings.",
+    model: "The annual service evaluation is the clearest example. I draw on QIDS hospital reports, cardiothoracic surgical team datasets, IMS workplace injury data, manually compiled activity spreadsheets, and staff and patient surveys. I consolidate that into a 45-minute structured presentation to senior management with sections, data tables, and documented recommendations. The analysis involves comparing trends over time, benchmarking against external data, and identifying the specific clinical and operational levers that recommendations should target. It is not a report for its own sake. Every recommendation in it has been actioned.",
+    points: ["Multi-source data synthesis", "QIDS, IMS, surgical data, surveys", "45-min structured presentation to senior management", "Trend analysis and benchmarking", "Recommendations actioned each year"]
+  },
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "Describe a situation where you had to work with minimal supervision on a complex task.",
+    model: "The IMT feasibility study is probably the best example of autonomous working. I identified the clinical question, designed the study, gained endorsement from three separate clinical leads, built the data collection protocol in REDCap, connected it to QIDS surgical data, ran the dual-pathway analysis of outpatient and inpatient timing windows, and have been managing the project alongside a full ICU clinical load without dedicated project time. My manager is on the QI team but the project design, data management, and day-to-day running are entirely mine. I set my own milestones and I report progress when I have something meaningful to say.",
+    points: ["Self-designed and self-managed", "Multiple stakeholder endorsements obtained independently", "REDCap and QIDS data management", "No dedicated project time, delivered alongside full clinical load", "Manager involved but project ownership is mine"]
+  },
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "How do you manage competing priorities when you have multiple projects and a clinical workload running at the same time?",
+    model: "I don't have dedicated project time at Liverpool. Everything I do in the planning space happens around a full cardiothoracic ICU clinical load and the supervision of junior staff. What that means in practice is that I am deliberate about timelines. I build longer delivery windows into project schedules during high-demand periods, particularly winter, I communicate proactively with my manager when something needs to shift, and I batch project work into focused blocks where clinical demand allows. I have never missed a commitment to a stakeholder without communicating about it in advance. That discipline is what allows me to run multiple projects simultaneously without any of them slipping.",
+    points: ["No dedicated project time, delivers alongside clinical load", "Deliberate timeline setting with seasonal adjustment", "Proactive manager communication when shifts needed", "Batch project work in focused blocks", "No missed stakeholder commitments without notice"]
+  },
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "Tell me about a time you had to solve a problem where the solution wasn't obvious.",
+    model: "When I started the PPC reduction project it was genuinely ambiguous. We knew our rates were higher than comparable services but we didn't know why or what the best lever was. I started with a literature review to map the evidence base, then mapped our care pathway end-to-end to identify every possible point of intervention, and used a driver diagram to prioritise. The driver diagram gave us five or six workstreams. Rather than trying to solve everything at once I used PDSA cycles so each workstream could be tested, evaluated, and adapted before we committed. That structure turned an ambiguous problem into a manageable, evidence-based project.",
+    points: ["Started with literature review", "End-to-end pathway mapping", "Driver diagram to prioritise", "PDSA cycles for iterative testing", "Turned ambiguity into structured project"]
+  },
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "How do you approach critically appraising evidence when making a planning recommendation?",
+    model: "The sternal precautions benchmarking work is a good example. I was looking at whether Liverpool should transition from traditional to modern sternal precautions. I reviewed the evidence base, looked at which NSW health districts had already transitioned, examined their clinical outcomes data, assessed the applicability of those outcomes to our specific patient population, and identified the implementation risks specific to our context. I then synthesised that into a presentation to the cardiothoracic surgical team. Critical appraisal isn't just assessing study quality, it's asking whether the evidence is applicable to this specific patient population in this specific service context.",
+    points: ["Reviewed evidence base systematically", "Benchmarked against districts that had already transitioned", "Assessed applicability to specific patient population", "Identified context-specific implementation risks", "Synthesised into actionable recommendation"]
+  },
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "Describe a time you identified something in your data that changed the direction of a project.",
+    model: "During the cardiac rehabilitation demographic analysis I found that non-English speaking patients were significantly underrepresented in our program. My initial assumption had been that the issue was referral rates, that clinicians weren't referring these patients. When I dug into the data more carefully the referral rates weren't dramatically different. The drop-off was happening after referral, between referral and attendance. That shifted the focus entirely from a clinical referral problem to a communication and access problem. The finding was specific: no translated materials, no translated program information. The intervention followed directly from the data rather than from my initial assumption.",
+    points: ["Initial hypothesis was wrong", "Data showed drop-off post-referral not at referral", "Shifted from referral problem to communication problem", "Data drove the specific intervention", "Example of letting evidence change direction"]
+  },
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "How do you make sure your recommendations are actionable and not just theoretical?",
+    model: "The business case process keeps me honest about this. When I built the 0.5 FTE case I had to cost the recommendation, name the specific service gap it would address, and describe what success would look like so outcomes could be tracked. That discipline of costing and defining the outcome measure forces recommendations to be concrete. I also have ten years of clinical experience that tells me when something will and won't work on the ground. I have been in the wards and the ICU and the clinic. I know what is operationally feasible and I bring that to every recommendation I make.",
+    points: ["Business case discipline: cost, gap, success measure", "Outcome tracking built in from the start", "Clinical experience as implementation reality check", "Operationally feasible vs theoretically sound distinction"]
+  },
+  {
+    cat: "SC3 · Analytical Skills",
+    q: "Tell me about a time a project didn't go to plan and how you managed it.",
+    model: "The IMT feasibility study has faced delays because inpatient dwell times before surgery have been shorter than anticipated, which affected the feasibility of delivering the treatment in the inpatient window. Rather than treating this as a negative finding I treated it as a data point that helped refine the research question. I adjusted the protocol to weight the analysis more toward the outpatient pathway and used the inpatient data to set realistic parameters for any future implementation. A project not going to plan is not always a failure. Sometimes it just means the data is telling you something you didn't know before you started.",
+    points: ["Study adaptation when dwell times shorter than expected", "Reframed as data point not failure", "Protocol adjustment based on emerging data", "Outcome: refined the question and the future implementation model"]
+  },
+
+  // ── SC4: IT AND SYSTEMS ────────────────────────────────────────
+  {
+    cat: "SC4 · IT Systems",
+    q: "Walk me through the data systems and software you use regularly in your current role.",
+    model: "I work regularly with QIDS, which I access independently to run queries and extract data for the IMT feasibility study and service evaluations. I use HACS data to benchmark post-operative complication rates against NSW state figures. I use IMS for workplace injury data. I collect data prospectively in REDCap and use it for staff and patient surveys. For analysis and presentation I use the full Microsoft Office 365 suite: Excel including pivot table analysis of raw datasets, PowerPoint for presentations, Word for documents and reports, and Teams for project team communication.",
+    points: ["QIDS: independent query and extraction", "HACS: benchmarking and state comparison", "IMS: workplace injury tracking", "REDCap: prospective data collection and surveys", "Excel: pivot tables on raw data", "Full Office 365 suite"]
+  },
+  {
+    cat: "SC4 · IT Systems",
+    q: "Tell me about a time you used Excel or another tool to analyse a large dataset.",
+    model: "For the annual service evaluation I consolidate raw data from multiple sources into Excel, QIDS exports, manually collected clinical outcome data, staffing data, and survey results. I use pivot tables to look at trends over time, compare performance across different parts of the service, and identify outliers. The charts and data tables in the final presentation are all built from that raw data in Excel. It is not a sophisticated statistical analysis but it is real data work done independently on raw datasets rather than on pre-formatted reports.",
+    points: ["Multi-source data consolidation in Excel", "Pivot tables on raw datasets", "Trend analysis and cross-service comparison", "Outlier identification", "All charts built from raw data, not pre-formatted reports"]
+  },
+  {
+    cat: "SC4 · IT Systems",
+    q: "You don't have direct experience with activity-based management data. How would you approach learning it?",
+    model: "The same way I learned QIDS and REDCap: find the best available training resource, apply it to a real task as quickly as possible, and ask the right people the right questions when I get stuck. I am not starting from zero on the conceptual side. I understand weighted separations and activity-based costing at a conceptual level from my planning and business case work. I am familiar with how hospital activity data is used to make resourcing and planning arguments. The gap is operational familiarity with the specific system and I would close that quickly.",
+    points: ["Honest acknowledgement of gap", "Known learning approach: training then real application", "Conceptual understanding of ABM already exists", "Understands how activity data is used in planning", "Confident about speed of acquisition"]
+  },
+  {
+    cat: "SC4 · IT Systems",
+    q: "Describe how you have used data to support a formal written document or report.",
+    model: "The annual service evaluation is a direct example. I draw on QIDS, surgical team data, IMS, activity spreadsheets, and surveys, consolidate and analyse in Excel, and then build a structured 45-minute presentation with data tables and documented recommendations. The workforce business case is another: it incorporated activity data, benchmarking data, population projections, and cost modelling, all presented in a formal written submission that went to executive level. Both are examples of data informing a formal document with a decision-making or approval function.",
+    points: ["Service evaluation: data to formal presentation", "Business case: data to formal submission", "Both have decision-making function", "Data analysis precedes document, not added as decoration"]
+  },
+  {
+    cat: "SC4 · IT Systems",
+    q: "How comfortable are you learning new software systems quickly?",
+    model: "Very comfortable. I completed REDCap training in 2026 and moved directly into active use for the IMT feasibility study. QIDS I learned on the job by doing, progressively building the complexity of the queries I was running as I needed more from it. My approach is to get to a minimum viable level of competence quickly and then deepen through use. I don't need to master a system before I start using it, I learn by doing something real with it. That approach works well in an environment where the tools are specific to the sector and you can't pre-train on them.",
+    points: ["REDCap: trained 2026, immediate active use", "QIDS: learned on the job through progressive use", "Learn by doing approach, not pre-master then apply", "Comfort with sector-specific tools", "Confident in rapid acquisition"]
+  },
+
+  // ── MOTIVATION & VALUES ────────────────────────────────────────
+  {
+    cat: "Motivation & Values",
+    q: "Why do you want to move from clinical physiotherapy into health service planning?",
+    model: "In clinical work, strategic thinking tends to get squeezed out. You can see the problems at a system level, you can see where service design is creating clinical risk or inequity, but the clinical role doesn't give you the power or the pathways to address them. I have been doing planning work from inside the clinical system: service evaluations, business cases, pathway redesign, feasibility studies. I want to do that work in an environment where it can reach the district and Ministry level, where the decisions actually get made. This is a deliberate move, not a tentative one.",
+    points: ["Strategic thinking undervalued in clinical settings", "Already doing planning work at service level", "Wants to operate at the level where decisions are made", "Deliberate career move, not tentative exploration"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "This is a temporary role until May 2027. How are you thinking about that?",
+    model: "I see it as a deliberate investment. I am not testing whether I want to be in planning. I am building the district-level experience and relationships that make a permanent planning career sustainable and credible. A temporary role with the SWSLHD Planning Unit gives me exactly what I need: exposure to Ministry-level work, experience with the full range of planning methodologies, and a track record at the district level. I will bring full commitment to this role. I will also maintain my clinical currency through weekend shifts at Royal North Shore, which means when I contribute to a plan I am still connected to what it looks like on the ground.",
+    points: ["Deliberate foot in the door, not a test", "Building district-level experience and relationships", "Full commitment, not hedging", "Maintaining clinical currency through RNS weekend shifts", "Clinical currency = better plans"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "Why SWSLHD specifically? Why not apply in another district?",
+    model: "I am already embedded in this district. I understand SWSLHD's population, its growth pressures, its service challenges. I have been tracking the population demand data and presenting it to my seniors in the context of my own service. I know colleagues in the project management and quality and safety teams. I chair the district cardiothoracic physiotherapy meetings. The planning work I would do here is not abstract, it is connected to a community and a health system I already know. And honestly, Liverpool is one of the most clinically complex and rapidly growing services in NSW. If you want to do meaningful planning work, this is where it matters most.",
+    points: ["Already embedded in SWSLHD", "Tracking population demand data in own work", "Existing district relationships", "Chairs SWSLHD district physio meetings", "Liverpool: complex, high-growth, high-stakes planning environment"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "What do you think you will find most challenging about this role?",
+    model: "The shift from service-level to system-level planning will require adjustment. My planning work to date has been grounded in a specific service and patient population I know intimately. Working at the district and Ministry level means reasoning about populations and services at a scale and with a level of abstraction I haven't worked at before. I also need to build familiarity with planning-specific tools and methodologies, particularly on the facility and capital planning side, where I have the least exposure. I am not approaching those gaps as problems. I am approaching them as the reason this role is the right next step.",
+    points: ["Service to system level shift", "New scale of abstraction", "Facility and capital planning gap acknowledged honestly", "Framed as learning opportunity not weakness"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "What would success look like for you in the first six months of this role?",
+    model: "In the first six months I want to develop a thorough understanding of how the Planning Unit works, the projects it is carrying, the stakeholders it manages, and the data systems it uses. I want to have contributed meaningfully to at least one planning output, whether that is a framework, a report, a needs assessment, or a business case. And I want to have built the working relationships with Ministry contacts and district stakeholders that will make my contribution more effective in the second half of the year. I am not coming in to impress anyone in the first month. I am coming in to learn the context quickly and then add real value.",
+    points: ["Understand Planning Unit operations and projects", "Contribute to at least one real planning output", "Build Ministry and district relationships", "Realistic about learning curve, confident about value contribution"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "How do you see your clinical background influencing your planning work?",
+    model: "The way I think about it is that a plan is only as good as what happens when it meets the clinical environment. I know what wards actually look like, how patients flow through a cardiothoracic continuum, what a staffing model looks like when it is under pressure, and what clinicians need from a space or a protocol to actually use it. That ground-level knowledge is a filter on planning recommendations that pure administrators don't always have. I also bring clinical relationships. When I need to understand what a service actually needs, I know how to ask in a way that clinicians will answer honestly.",
+    points: ["Plans meet clinical reality - clinician knows what that looks like", "Understands patient flow, staffing pressure, space requirements", "Ground-level knowledge filters impractical recommendations", "Clinical relationships = honest answers from the frontline"]
+  },
+
+  // ── STAKEHOLDER ENGAGEMENT ─────────────────────────────────────
+  {
+    cat: "Stakeholder Engagement",
+    q: "Tell me about a time you had to engage multiple stakeholders with different priorities to achieve a shared outcome.",
+    model: "The hospital-wide tracheostomy protocol at Northern Beaches is a good example. I needed ED physicians, ICU nurses, and allied health staff to agree on a single protocol that worked for all of them. Each group had different priorities: the physicians wanted clinical accuracy, the nurses wanted operational clarity, and the allied health staff wanted a framework for their scope within the protocol. I engaged each group separately first to understand their specific concerns, then brought them together around a draft that addressed those concerns, and built the competency-based education to make the protocol usable rather than just a document that sits on a shelf.",
+    points: ["Separate initial engagement to understand each group's concerns", "Physicians: clinical accuracy; nurses: operational clarity; AH: scope", "Draft built to address all three", "Competency education to make it live, not just documentation"]
+  },
+  {
+    cat: "Stakeholder Engagement",
+    q: "Describe a time you had to present a recommendation to a senior executive or leadership team.",
+    model: "The workforce business case for the 0.5 FTE went to executive level. I prepared a formal written document with needs assessment, cost modelling, benchmarking data, service impact mapping, and a clear recommendation. I presented it through my management chain rather than directly to the executive, but it was my document, my analysis, and my argument that went in front of them. It was approved within three to four weeks. The annual service evaluation is also a formal presentation to senior management and the department leadership team, 45 minutes with data tables and documented recommendations.",
+    points: ["0.5 FTE business case: executive approval", "Own analysis and argument presented upward", "Annual service evaluation: 45-min presentation to senior management", "Formal document with data, not verbal briefing"]
+  },
+  {
+    cat: "Stakeholder Engagement",
+    q: "How do you communicate planning work to clinical audiences who may not have planning backgrounds?",
+    model: "I start with what the change means for patients. Clinicians respond to patient outcomes above everything else. Then I go to what it means for their work, because their practical experience of a service change determines whether it gets implemented or quietly abandoned. I use the language of clinical practice rather than planning jargon, I use data they recognise from their own experience, and I am honest about what I don't know rather than overstating certainty. The sternal precautions work is a good example: the surgeons' primary concern was reoperation rates, so I led with the evidence on that before anything else.",
+    points: ["Lead with patient outcomes", "Then practical impact on their work", "Clinical language not planning jargon", "Data they recognise from their own experience", "Honest about uncertainty"]
+  },
+  {
+    cat: "Stakeholder Engagement",
+    q: "Tell me about a time you had to influence someone who initially disagreed with your recommendation.",
+    model: "The femoral sheath protocol change is probably the clearest example. The surgeons had been using routine femoral sheaths for years and their initial response was that it was a clinical risk management issue, not a physiotherapy one. I came back with the ERAS literature, our own LOS and mobilisation data compared against our peer hospitals, and a proposed protocol that addressed their specific clinical concerns about haemostasis monitoring. I didn't argue. I provided the evidence, acknowledged the clinical risk they were managing, and designed an approach that answered it. The protocol was adopted.",
+    points: ["Surgeons initially resistant", "Responded with ERAS literature and own LOS data", "Compared against peer hospitals", "Protocol designed to address their specific concern", "Adopted without conflict: evidence-based not argumentative"]
+  },
+  {
+    cat: "Stakeholder Engagement",
+    q: "How have you built productive working relationships across disciplinary boundaries?",
+    model: "In the cardiothoracic service at Liverpool I work daily across surgery, anaesthetics, ICU medical and nursing, cardiology, and outpatient teams. The relationships that work are built on genuine understanding of what each discipline is trying to achieve and consistency in follow-through. If I say I will bring data to the next meeting, I bring it. If I make a commitment about a protocol, I deliver. The IMT study has the endorsement of the Head of Cardiothoracic Surgery and the Head of ICU in part because they have seen how I work and they trust that I do not overstate what I know.",
+    points: ["Daily cross-disciplinary working in cardiothoracic service", "Relationships built on understanding what each discipline needs", "Consistency in follow-through", "Executive endorsements built on observed working style"]
+  },
+  {
+    cat: "Stakeholder Engagement",
+    q: "The Planning Unit works closely with the NSW Ministry of Health. How will you approach building those relationships?",
+    model: "I will approach them the same way I approach any new professional relationship: listen first, understand what they need from the interaction before I offer anything, and deliver on every commitment I make. I have no existing Ministry relationships and I am not going to pretend otherwise. What I bring is credibility from the clinical side, the ability to communicate complex clinical information clearly to a planning audience, and the relationship-building skills I have developed in a decade of working across clinical disciplines. Those skills translate.",
+    points: ["Honest about no existing MoH relationships", "Listen first approach", "Deliver on every commitment", "Clinical credibility as asset in those conversations", "Cross-disciplinary relationship skills are transferable"]
+  },
+
+  // ── SWSLHD & ROLE SPECIFIC ─────────────────────────────────────
+  {
+    cat: "Role Specific",
+    q: "What do you know about SWSLHD's population and the planning challenges that creates?",
+    model: "South Western Sydney is one of the fastest growing and most culturally diverse communities in Australia. The population growth creates significant pressure on service capacity: more patients, more complex case mixes, more demand for specialised services like cardiothoracic surgery. The cultural diversity creates specific planning challenges around health literacy, language access, and culturally appropriate service design. I track this in my own work. The cardiac rehabilitation equity review came directly from noticing that our program was not reaching the full demographic profile of our catchment area. The 0.5 FTE business case was built in part on population growth projections. SWSLHD's planning challenges are not abstract to me.",
+    points: ["Fastest growing, most culturally diverse in Australia", "Population growth: capacity and specialised service demand", "Cultural diversity: health literacy, language access, culturally appropriate design", "Connected to own service data: cardiac rehab equity, FTE demand projections"]
+  },
+  {
+    cat: "Role Specific",
+    q: "The role is based at Liverpool Hospital Eastern Campus. What does that mean to you practically?",
+    model: "It means working in the same building where my clinical work is currently based, which is actually an advantage. I know the campus, I have existing relationships with clinical teams across the hospital, and I understand the physical and operational environment that planning decisions here affect. That proximity to clinical operations is a resource I would use deliberately, not just a logistical fact.",
+    points: ["Already based at Liverpool", "Existing campus relationships with clinical teams", "Knows the operational environment", "Proximity to clinical operations as a deliberate resource"]
+  },
+  {
+    cat: "Role Specific",
+    q: "What do you understand about what the SWSLHD Planning Unit actually does?",
+    model: "From the job description and my understanding of how planning units operate in NSW Health, the Planning Unit works across service planning, facility planning, and strategic planning for SWSLHD, producing documents, frameworks, and strategies that inform both internal district decisions and submissions to the NSW Ministry of Health. That means health needs assessments, service demand modelling, capital planning submissions, clinical services plans, and strategic frameworks. It is the analytical and strategic function that translates district-level data and community need into actionable plans at a system level.",
+    points: ["Service, facility, and strategic planning for SWSLHD", "Produces documents, frameworks, strategies for district and MoH", "Health needs assessments, demand modelling, capital planning", "Translates data and community need into system-level plans"]
+  },
+  {
+    cat: "Role Specific",
+    q: "How do you see the relationship between clinical services and planning functions in a health district?",
+    model: "Planning without clinical grounding produces plans that don't work on the ground. Clinical work without planning perspective produces well-intentioned service delivery that isn't coordinated at a system level. The relationship should be genuinely bidirectional. Planners need to understand what clinical services actually do and what they need to function well. Clinicians need to understand the population and strategic context their service sits within. I have spent ten years on the clinical side of that relationship. Moving into planning is about getting to the other side of it so I can help close the gap from there.",
+    points: ["Planning without clinical grounding fails on implementation", "Clinical work without planning lens lacks system coordination", "Bidirectional relationship required", "Ten years on clinical side, moving to bridge the gap from planning side"]
+  },
+  {
+    cat: "Role Specific",
+    q: "This role involves high-quality written output for senior audiences. How would you describe your written communication skills?",
+    model: "Strong, and evidence-based rather than self-reported. The 0.5 FTE business case was a formal written document approved at executive level. The annual service evaluation is a structured 45-minute presentation with documented recommendations that get actioned. My work in the selection criteria documents for this application was written entirely by me. I am also an experienced writer of clinical protocols, patient education resources, and training materials. I write clearly, I lead with the key point, and I match the level of detail to the audience and the decision they need to make.",
+    points: ["Business case: executive approved formal document", "Service evaluation: structured document with actioned recommendations", "Clinical protocols, patient education, training materials", "Clear writer, leads with key point, calibrates to audience"]
+  },
+
+  // ── REFLECTIVE / VALUES ────────────────────────────────────────
+  {
+    cat: "Motivation & Values",
+    q: "What is your approach to continuous learning and professional development?",
+    model: "I pursue formal training when it fills a specific gap, and I try to apply it to something real immediately. Healthcare Redesign gave me the methodology I applied to the PPC pathway project. The AQS Program gave me the governance framework I used for the IMT study registration. REDCap training translated directly into active use. I also learn through doing things I haven't done before, the equity review in cardiac rehab was not assigned to me, I identified it myself and pursued it because I saw the gap and wanted to know how to close it. Professional development for me is not a compliance exercise. It is how I stay useful.",
+    points: ["Formal training linked to specific gaps", "Immediate application to real work", "Self-initiated learning beyond formal programs", "Cardiac rehab equity review: self-initiated based on identified gap", "Development as staying useful, not compliance"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "How do you maintain clinical currency while transitioning into a planning role?",
+    model: "I will continue weekend casual shifts at Royal North Shore Hospital through NSLHD. That gives me regular exposure to complex ICU presentations across multiple specialties, not just cardiothoracic, which keeps my clinical reasoning sharp and my understanding of acute care current. It also means that when I am sitting at a planning desk making recommendations about clinical services I am still connected to what those services look like in practice. That connection is not just valuable for me personally. It makes my planning work more grounded.",
+    points: ["Weekend casual shifts at Royal North Shore continue", "Cross-specialty complex ICU exposure", "Clinical reasoning maintained", "Grounded planning output: still connected to clinical reality"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "What does good health service planning look like to you?",
+    model: "Good planning is built on accurate understanding of need: population data, service demand, equity gaps, clinical outcomes. It is developed with genuine input from the people who deliver and receive services, not just from the data. It produces recommendations that are specific enough to be implemented and measurable enough to be evaluated. And it closes the loop: every plan should have an evaluation mechanism built in so you know whether it worked. The thing I find most interesting about health service planning is that it is essentially applied clinical reasoning at a population scale. The same logic that applies to a patient applies to a community if you zoom out far enough.",
+    points: ["Built on accurate understanding of need", "Developed with genuine input from service users and deliverers", "Recommendations specific enough to implement, measurable enough to evaluate", "Evaluation mechanism built in", "Applied clinical reasoning at population scale"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "Tell me something about your work that you are genuinely proud of.",
+    model: "The cardiac rehabilitation equity finding. It was not a grand project. It was a demographic analysis of a single outpatient program. But I found something that was wrong, I traced it to a specific cause, and I initiated a change that will make a meaningful difference to the patients who weren't coming. The people who weren't attending a program that could have helped them were invisible in the aggregate data because the program was running and the beds were full. You only find them if you look at who is not there. I looked, and now we are doing something about it. That is what I want to do at a system scale.",
+    points: ["Cardiac rehab equity work", "Found who was not there, not just who was", "Traced to specific cause", "Change initiated", "Articulates what system-scale planning means to them"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "How do you handle uncertainty or incomplete information when making a planning decision?",
+    model: "I work with what I have while being explicit about what I don't have. If I am making a recommendation based on incomplete data I say so, I quantify the uncertainty where I can, and I build evaluation into the recommendation so the gaps get filled through implementation. The IMT feasibility study is an example. We didn't know whether the inpatient pathway was viable before we started. That was the research question. Rather than making a recommendation based on assumption I designed a study to answer the question properly. You don't always have the luxury of a formal study but the principle is the same: name the uncertainty, design the decision to account for it, and build in a way to resolve it.",
+    points: ["Explicit about what data is missing", "Quantify uncertainty where possible", "Build evaluation into recommendation to fill gaps", "IMT study: uncertainty was the research question, study designed to resolve it", "Principle: name it, account for it, resolve it"]
+  },
+  {
+    cat: "Motivation & Values",
+    q: "Where do you see your career in five years?",
+    model: "In a permanent health service planning role at district or state level, with a track record of planning work that has made a measurable difference to how services are designed and delivered in South Western Sydney. I am not planning to return to full-time clinical physiotherapy. That is a deliberate choice. The work I want to do is the work of shaping how services are designed at a population level, and that requires the planning pathway. The temporary role at SWSLHD is the right starting point for building that career properly.",
+    points: ["Permanent planning role at district or state level", "Measurable impact on service design in SWSLHD", "Not returning to full-time clinical: deliberate choice", "Temporary role is right starting point, not a stepping stone away"]
+  },
+
+  // ── BEHAVIOURAL / SITUATIONAL ──────────────────────────────────
+  {
+    cat: "Behavioural",
+    q: "Tell me about a time you had to deliver difficult news or a recommendation that was not what someone wanted to hear.",
+    model: "When I presented the cardiac rehabilitation demographic analysis findings to the department, the implication was that we had been running a program that was systematically not reaching a significant part of our catchment population, and nobody had noticed. That is not comfortable to hear. I led with the data, not with the judgment. I framed the finding as an opportunity to improve rather than a failure to assign blame. I also came with a proposed solution, not just a problem. The response was constructive because the presentation was constructive.",
+    points: ["Led with data not judgment", "Framed as opportunity not failure", "Came with proposed solution", "Constructive framing produced constructive response"]
+  },
+  {
+    cat: "Behavioural",
+    q: "Describe a situation where you had to adapt quickly to a significant change in circumstances.",
+    model: "The COVID-19 response at Royal Free Hospital in London is the clearest example. I was managing a team of eight multidisciplinary allied health staff and the clinical environment was changing faster than guidelines could keep up with. I had to make staffing decisions, redeployment decisions, and clinical governance decisions under genuine uncertainty, working directly with senior executives and nursing directors. The skill it required was staying calm, communicating clearly and honestly about what I knew and what I didn't, and making the best decisions possible with the information available rather than waiting for perfect information that was never going to come.",
+    points: ["Royal Free COVID-19 response", "Managing 8 staff through rapid environmental change", "Worked with senior executives and nursing directors", "Clear communication about known and unknown", "Decision-making under genuine uncertainty"]
+  },
+  {
+    cat: "Behavioural",
+    q: "Tell me about a time you had to advocate for resources or investment in a proposal others were initially sceptical about.",
+    model: "The 0.5 FTE business case. The initial response from my manager was that it would be difficult to justify given the broader financial environment. I went away and built a case that was harder to dismiss: cross-LHD benchmarking showing we were materially under-resourced, data showing specific days and services where patient care was being compromised, a cost-benefit analysis showing the cost of the additional FTE relative to the clinical risk of the status quo. I came back with evidence, not an argument. It was approved at executive level within three to four weeks.",
+    points: ["Initial scepticism from manager", "Responded with stronger evidence not a repeat of the argument", "Cross-LHD benchmarking, service impact data, cost-benefit", "Approved at executive level in 3-4 weeks", "Evidence not argument"]
+  },
+  {
+    cat: "Behavioural",
+    q: "How do you respond when your work is challenged or criticised?",
+    model: "My first response is to listen properly and understand whether the challenge is substantive. If someone identifies a flaw in my methodology or a gap in my data, I want to know. That is useful. If the challenge is more about preference than evidence I engage with it respectfully and explain my reasoning without becoming defensive. The clinical environment trains you to respond to challenge constructively because clinical decisions genuinely affect patient outcomes. That standard applies to planning work too.",
+    points: ["Listen first to understand if challenge is substantive", "If flaw identified: welcome it and address it", "If preference-based: explain reasoning without defensiveness", "Clinical training: respond constructively because outcomes matter"]
+  },
+  {
+    cat: "Behavioural",
+    q: "Describe how you have contributed to a team environment beyond your individual role.",
+    model: "At Liverpool I contribute to the new graduate education program, including simulation training design. I sit on the Standard 6 and REACH committees as Allied Health Representative. I have supported junior staff through WorkCover return-to-work processes. I chair the SWSLHD cardiothoracic district meetings, which means facilitating a collegial professional network rather than just running my own service. I also share benchmarking data and cross-LHD findings with peer services when they are useful, because a stronger cardiothoracic physiotherapy community across NSW benefits the patients in it.",
+    points: ["New graduate education program contribution", "Standard 6 and REACH committees", "Junior staff WorkCover support", "Chairs SWSLHD district meetings", "Shares benchmarking with peer services: builds professional community"]
+  }
+];
+
+// ── STATE ──────────────────────────────────────────────────────
+let shuffled = [];
+let currentRound = 0;
+let currentQIndex = 0;
+let roundScores = [];
+let totalScore = 0;
+let ratings = {};
+let recognition = null;
+let isRecording = false;
+const ROUND_SIZE = 10;
+const TOTAL_ROUNDS = Math.ceil(ALL_QUESTIONS.length / ROUND_SIZE);
+
+// ── UTILS ──────────────────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateProgress() {
+  const done = currentRound * ROUND_SIZE + currentQIndex;
+  const total = ALL_QUESTIONS.length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `Q ${done + 1} of ${total}`;
+  const scored = Object.values(ratings).filter(v => v > 0).length;
+  const scoreSum = Object.values(ratings).reduce((a, b) => a + b, 0);
+  document.getElementById('progressScore').textContent = scored > 0 ? `Score: ${scoreSum}/${scored * 5}` : '';
+}
+
+function getRoundQuestions() {
+  const start = currentRound * ROUND_SIZE;
+  return shuffled.slice(start, start + ROUND_SIZE);
+}
+
+// ── QUIZ FLOW ──────────────────────────────────────────────────
+function startQuiz() {
+  shuffled = shuffle(ALL_QUESTIONS);
+  currentRound = 0;
+  currentQIndex = 0;
+  ratings = {};
+  totalScore = 0;
+  roundScores = [];
+  buildRoundDots();
+  showRound();
+}
+
+function buildRoundDots() {
+  const wrap = document.getElementById('roundDots');
+  wrap.innerHTML = '';
+  for (let i = 0; i < TOTAL_ROUNDS; i++) {
+    const d = document.createElement('div');
+    d.className = 'round-dot' + (i < currentRound ? ' done' : i === currentRound ? ' active' : '');
+    wrap.appendChild(d);
+  }
+}
+
+function showRound() {
+  showScreen('screenQuiz');
+  buildRoundDots();
+  currentQIndex = 0;
+  renderQuestion();
+  updateProgress();
+}
+
+function renderQuestion() {
+  const qs = getRoundQuestions();
+  const q = qs[currentQIndex];
+  const globalIdx = currentRound * ROUND_SIZE + currentQIndex;
+  const qId = `q_${globalIdx}`;
+
+  const container = document.getElementById('questionContainer');
+  container.innerHTML = `
+    <div class="q-card" id="qcard_${qId}">
+      <div class="q-header">
+        <div class="q-number">Q ${globalIdx + 1} / ${ALL_QUESTIONS.length}</div>
+        <div>
+          <div class="q-category">${q.cat}</div>
+          <div class="q-text">${q.q}</div>
+        </div>
+      </div>
+      <div class="q-body">
+
+        <div class="voice-section">
+          <div class="voice-label">&#127908; Your Answer</div>
+          <div class="voice-controls">
+            <button class="mic-btn idle" id="micBtn_${qId}" onclick="toggleRecording('${qId}')">
+              <span class="mic-dot" id="micDot_${qId}"></span>
+              <span id="micLabel_${qId}">Start Speaking</span>
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="clearAnswer('${qId}')">Clear</button>
+          </div>
+          <textarea class="answer-textarea" id="ans_${qId}"
+            placeholder="Speak your answer or type here..."
+            oninput="updateCharCount('${qId}')">${ratings[qId] ? (document.getElementById('ans_'+qId)||{}).value || '' : ''}</textarea>
+          <div class="char-count" id="chars_${qId}">0 characters</div>
+        </div>
+
+        <div class="rating-section">
+          <div class="rating-label">Rate Your Answer</div>
+          <div class="stars" id="stars_${qId}">
+            ${[1,2,3,4,5].map(n => `<button class="star-btn dim" id="star_${qId}_${n}" onclick="setRating('${qId}',${n})">&#9733;</button>`).join('')}
+          </div>
+          <div class="rating-hint">1 = missed key points &nbsp;|&nbsp; 3 = covered the basics &nbsp;|&nbsp; 5 = nailed it</div>
+        </div>
+
+        <div class="feedback-badge" id="fb_${qId}"></div>
+
+        <div class="model-answer" id="model_${qId}">
+          <div class="model-answer-label">&#10003; Suggested Answer</div>
+          <p>${q.model}</p>
+          <div class="key-points">
+            <div class="key-points-label">Key Points to Cover</div>
+            <ul>${q.points.map(p => `<li>${p}</li>`).join('')}</ul>
+          </div>
+        </div>
+
+      </div>
+      <div class="q-footer">
+        <div class="q-footer-left">
+          <button class="btn btn-secondary btn-sm" onclick="toggleModel('${qId}')">&#128065; Show / Hide Answer</button>
+        </div>
+        <div class="q-footer-right">
+          ${currentQIndex > 0 ? `<button class="btn btn-secondary btn-sm" onclick="prevQ()">&#8592; Prev</button>` : ''}
+          <button class="btn btn-primary btn-sm" onclick="nextQ('${qId}')" id="nextBtn_${qId}">
+            ${currentQIndex < ROUND_SIZE - 1 ? 'Next &#8594;' : 'Finish Round'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (ratings[qId]) highlightStars(qId, ratings[qId]);
+  updateCharCount(qId);
+  updateProgress();
+}
+
+function updateCharCount(qId) {
+  const ta = document.getElementById('ans_' + qId);
+  const cc = document.getElementById('chars_' + qId);
+  if (ta && cc) cc.textContent = ta.value.length + ' characters';
+}
+
+function clearAnswer(qId) {
+  const ta = document.getElementById('ans_' + qId);
+  if (ta) { ta.value = ''; updateCharCount(qId); }
+}
+
+function toggleModel(qId) {
+  const m = document.getElementById('model_' + qId);
+  if (m) m.classList.toggle('visible');
+}
+
+function setRating(qId, val) {
+  ratings[qId] = val;
+  highlightStars(qId, val);
+  showFeedback(qId, val);
+  updateProgress();
+}
+
+function highlightStars(qId, val) {
+  for (let i = 1; i <= 5; i++) {
+    const s = document.getElementById(`star_${qId}_${i}`);
+    if (s) {
+      s.classList.toggle('lit', i <= val);
+      s.classList.toggle('dim', i > val);
+    }
+  }
+}
+
+function showFeedback(qId, val) {
+  const fb = document.getElementById('fb_' + qId);
+  if (!fb) return;
+  const msgs = {
+    5: '&#127881; Excellent — strong on all key points.',
+    4: '&#9989; Good answer — review the key points to sharpen further.',
+    3: '&#128993; Covered the basics — revisit the model answer for depth.',
+    2: '&#128994; Needs more work — focus on the key points below.',
+    1: '&#128308; Study this one — read the model answer carefully.'
+  };
+  fb.textContent = '';
+  fb.innerHTML = msgs[val];
+  fb.className = `feedback-badge visible score-${val}`;
+}
+
+function nextQ(qId) {
+  stopRecording(qId);
+  if (currentQIndex < ROUND_SIZE - 1) {
+    currentQIndex++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    finishRound();
+  }
+}
+
+function prevQ() {
+  if (currentQIndex > 0) {
+    currentQIndex--;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function finishRound() {
+  const qs = getRoundQuestions();
+  let roundTotal = 0;
+  qs.forEach((q, i) => {
+    const globalIdx = currentRound * ROUND_SIZE + i;
+    const qId = `q_${globalIdx}`;
+    roundTotal += ratings[qId] || 0;
+  });
+  roundScores.push(roundTotal);
+  totalScore = roundScores.reduce((a, b) => a + b, 0);
+  showRoundSummary(roundTotal);
+}
+
+function showRoundSummary(roundTotal) {
+  document.getElementById('summaryTitle').textContent = `Round ${currentRound + 1} Complete`;
+  document.getElementById('summaryScore').textContent = roundTotal;
+  document.getElementById('summaryDenom').textContent = `/ ${ROUND_SIZE * 5}`;
+
+  const pct = roundTotal / (ROUND_SIZE * 5);
+  let msg = '';
+  if (pct >= 0.9) msg = 'Outstanding round. You are presenting yourself with real confidence and depth.';
+  else if (pct >= 0.75) msg = 'Strong round. A few answers could go deeper — revisit those before the interview.';
+  else if (pct >= 0.6) msg = 'Solid foundation. Focus on the lower-rated questions and build more specificity into your answers.';
+  else msg = 'Good work practising. Study the model answers for this round and try again to build fluency.';
+  document.getElementById('summaryMsg').textContent = msg;
+
+  const isLast = currentRound >= TOTAL_ROUNDS - 1;
+  const nextBtn = document.getElementById('nextRoundBtn');
+  if (isLast) {
+    nextBtn.textContent = 'See Final Results';
+    nextBtn.onclick = showFinalResults;
+  } else {
+    nextBtn.textContent = `Round ${currentRound + 2} →`;
+    nextBtn.onclick = nextRound;
+  }
+
+  showScreen('screenSummary');
+}
+
+function reviewRound() {
+  showScreen('screenQuiz');
+  currentQIndex = 0;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function nextRound() {
+  currentRound++;
+  currentQIndex = 0;
+  buildRoundDots();
+  showRound();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showFinalResults() {
+  const maxScore = ALL_QUESTIONS.length * 5;
+  document.getElementById('finalScore').textContent = totalScore;
+  const pct = totalScore / maxScore;
+  let msg = '';
+  if (pct >= 0.9) msg = 'Exceptional preparation. Walk into that interview with confidence, Tobi.';
+  else if (pct >= 0.75) msg = 'Strong preparation across the board. Review your lower-rated questions once more and you are ready.';
+  else if (pct >= 0.6) msg = 'Good base. Run through the questions you found hardest once more before the interview.';
+  else msg = 'Keep practising. The more you say these answers out loud, the more natural they become.';
+  document.getElementById('finalMsg').textContent = msg;
+  showScreen('screenFinal');
+}
+
+function restartAll() {
+  startQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── SPEECH RECOGNITION ─────────────────────────────────────────
+function toggleRecording(qId) {
+  if (isRecording) {
+    stopRecording(qId);
+  } else {
+    startRecording(qId);
+  }
+}
+
+function startRecording(qId) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert('Speech recognition is not supported in this browser. Please use Chrome or Edge and type your answer instead.');
+    return;
+  }
+  recognition = new SpeechRecognition();
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.lang = 'en-AU';
+
+  const ta = document.getElementById('ans_' + qId);
+  const existing = ta ? ta.value : '';
+  let finalTranscript = existing;
+
+  recognition.onresult = (event) => {
+    let interim = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      if (event.results[i].isFinal) {
+        finalTranscript += event.results[i][0].transcript + ' ';
+      } else {
+        interim += event.results[i][0].transcript;
+      }
+    }
+    if (ta) {
+      ta.value = finalTranscript + interim;
+      updateCharCount(qId);
+    }
+  };
+
+  recognition.onerror = (e) => {
+    if (e.error !== 'aborted') console.log('Speech error:', e.error);
+    stopRecording(qId);
+  };
+
+  recognition.onend = () => {
+    if (isRecording) recognition.start();
+  };
+
+  recognition.start();
+  isRecording = true;
+
+  const btn = document.getElementById('micBtn_' + qId);
+  const dot = document.getElementById('micDot_' + qId);
+  const lbl = document.getElementById('micLabel_' + qId);
+  if (btn) btn.className = 'mic-btn recording';
+  if (dot) dot.className = 'mic-dot recording';
+  if (lbl) lbl.textContent = 'Recording… tap to stop';
+}
+
+function stopRecording(qId) {
+  if (recognition) {
+    recognition.onend = null;
+    recognition.stop();
+    recognition = null;
+  }
+  isRecording = false;
+  const btn = document.getElementById('micBtn_' + qId);
+  const dot = document.getElementById('micDot_' + qId);
+  const lbl = document.getElementById('micLabel_' + qId);
+  if (btn) btn.className = 'mic-btn idle';
+  if (dot) dot.className = 'mic-dot';
+  if (lbl) lbl.textContent = 'Start Speaking';
+}
+</script>
+</body>
+</html>
